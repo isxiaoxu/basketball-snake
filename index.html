@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="篮球贪吃蛇：用方向键或滑动控制小蛇吃掉篮球，看看你能拿多少分。">
+  <meta name="theme-color" content="#071015">
+  <title>篮球贪吃蛇</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-ball" aria-hidden="true">🏀</span>
+        <div class="brand-copy">
+          <p class="brand-kicker">BASKETBALL SNAKE</p>
+          <h1>篮球贪吃蛇</h1>
+          <p class="brand-subtitle">吃掉篮球，别撞墙，也别咬到自己。</p>
+        </div>
+      </div>
+
+      <div class="scoreboard" aria-label="得分">
+        <div class="stat">
+          <span class="stat-label">本局得分</span>
+          <strong class="stat-value accent" id="score">0</strong>
+        </div>
+        <span class="stat-divider" aria-hidden="true"></span>
+        <div class="stat">
+          <span class="stat-label">最高分</span>
+          <strong class="stat-value" id="best">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="game-card" id="gameCard" data-state="ready" aria-label="篮球贪吃蛇游戏">
+      <div class="board-wrap" id="boardWrap">
+        <canvas id="gameCanvas" width="624" height="520">
+          你的浏览器不支持 Canvas，请升级浏览器后再试。
+        </canvas>
+
+        <div class="overlay" id="overlay">
+          <div class="overlay-card" id="overlayCard">
+            <div class="overlay-ball" aria-hidden="true">🏀</div>
+            <p class="overlay-kicker" id="overlayKicker">准备开始</p>
+            <h2 id="overlayTitle">准备好了吗？</h2>
+            <p class="overlay-text" id="overlayText">控制小蛇吃掉篮球，撞墙或咬到自己就结束。</p>
+            <button class="primary-button" id="overlayButton" type="button">开始游戏</button>
+            <p class="overlay-hint" id="overlayHint">也可以按方向键 / WASD 开始</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-bar">
+        <p class="game-status" aria-live="polite">
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+          <span id="statusText">等待开始</span>
+        </p>
+        <div class="game-actions">
+          <button class="ghost-button" id="pauseButton" type="button" disabled>暂停</button>
+          <button class="ghost-button" id="restartButton" type="button">重开</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="touch-controls" aria-label="触屏方向控制">
+      <p class="touch-tip">滑动棋盘，或点下面的方向键</p>
+      <div class="dpad">
+        <button class="pad-button pad-up" type="button" data-dir="up" aria-label="向上">↑</button>
+        <button class="pad-button pad-left" type="button" data-dir="left" aria-label="向左">←</button>
+        <span class="pad-center" aria-hidden="true">🏀</span>
+        <button class="pad-button pad-right" type="button" data-dir="right" aria-label="向右">→</button>
+        <button class="pad-button pad-down" type="button" data-dir="down" aria-label="向下">↓</button>
+      </div>
+    </section>
+
+    <footer class="keyboard-hints">
+      <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / <kbd>WASD</kbd> 移动</span>
+      <span><kbd>空格</kbd> 暂停 / 继续</span>
+      <span><kbd>R</kbd> 重新开始</span>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
