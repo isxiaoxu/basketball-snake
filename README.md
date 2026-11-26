@@ -2,6 +2,8 @@
 
 一个不用安装、打开浏览器就能玩的贪吃蛇小游戏，使用原生 HTML、CSS、JavaScript 编写，没有第三方依赖。
 
+**在线试玩：** <https://isxiaoxu.github.io/basketball-snake/>
+
 ## 本地运行
 
 最简单的办法是直接双击 `index.html`。
